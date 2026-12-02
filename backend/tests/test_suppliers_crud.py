@@ -5,6 +5,7 @@ Tests for Supplier CRUD API endpoints (SQLite backend).
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app
+from app.data.db import load_suppliers_as_dicts
 
 client = TestClient(app)
 
@@ -32,6 +33,14 @@ def test_get_supplier_by_id_not_found():
     response = client.get("/api/suppliers/SUP-NONEXISTENT")
     assert response.status_code == 404
     assert "not found" in response.json()["detail"].lower()
+
+
+def test_database_path_can_be_configured_with_environment_variable(tmp_path, monkeypatch):
+    database_path = tmp_path / "nested" / "suppliers.db"
+    monkeypatch.setenv("SOURCEFIX_DB_PATH", str(database_path))
+
+    assert load_suppliers_as_dicts() == []
+    assert database_path.is_file()
 
 
 def test_supplier_crud_lifecycle():

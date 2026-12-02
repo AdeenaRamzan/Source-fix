@@ -11,6 +11,7 @@ the agent core (tools.py, graph.py, main.py).
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,7 +20,8 @@ DB_PATH = Path(__file__).resolve().parent / "suppliers.db"
 
 
 def get_db(db_path: Optional[Path] = None) -> sqlite3.Connection:
-    path = db_path or DB_PATH
+    path = db_path or Path(os.environ.get("SOURCEFIX_DB_PATH", DB_PATH))
+    path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     return conn

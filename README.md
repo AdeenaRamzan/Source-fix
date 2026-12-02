@@ -147,6 +147,8 @@ Models are set by environment variables:
 
 ## 🚀 Quickstart Guide
 
+For a containerized self-hosted deployment, see the [Docker Compose guide](docs/self-hosting.md).
+
 > 💡 **Windows Users Note:**
 > - In `cmd.exe`, use `copy .env.example .env` instead of `cp`.
 > - If PowerShell blocks script execution (`Activate.ps1`), run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` or invoke Python directly (`.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`).
